@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.lexend.light.samsung.font'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.lexend.light.samsung.font'
+        minSdk 30          // One UI 3.0 / Android 11+; S25 Ultra ships Android 15
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // No Java/Kotlin sources — the APK is purely resources + assets.
+    sourceSets {
+        main {
+            java.srcDirs = []
+            assets.srcDirs = ['src/main/assets']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // swap for a release key before publishing
+        }
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// No runtime dependencies — this APK is data-only.
+dependencies {}

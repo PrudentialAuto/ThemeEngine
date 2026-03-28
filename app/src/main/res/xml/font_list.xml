@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Samsung font list descriptor.
+    Each <font> element maps a style/weight to a TTF file in assets/fonts/.
+    Samsung One UI reads this to build the font preview and apply the typeface.
+
+    weight="300" = Light
+    style="normal" = upright (non-italic)
+
+    Samsung expects at minimum a "normal" + "bold" pair for the system font.
+    Providing all four standard variants prevents fallback artifacts in apps
+    that request italic or bold text.
+-->
+<familyset>
+
+    <!-- Primary: Lexend Light (weight 300) used for Regular UI text -->
+    <family>
+        <font style="normal" weight="300">LexendLight.ttf</font>
+    </family>
+
+    <!--
+        Samsung's font engine also needs "bold" and "italic" variants.
+        We map all four slots to the same Light face so the installed font
+        looks consistent. If you later want true Bold/Italic variants, swap
+        in the appropriate Lexend static TTF here.
+    -->
+    <family>
+        <font style="normal" weight="700">LexendLight.ttf</font>
+    </family>
+
+    <family>
+        <font style="italic" weight="300">LexendLight.ttf</font>
+    </family>
+
+    <family>
+        <font style="italic" weight="700">LexendLight.ttf</font>
+    </family>
+
+</familyset>

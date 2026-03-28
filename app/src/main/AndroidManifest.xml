@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.lexend.light.samsung.font">
+
+    <!--
+        Samsung font packages require this permission so the theme engine
+        can discover and apply the font through Settings > Display >
+        Font size and style > Font style.
+    -->
+    <uses-permission android:name="com.samsung.android.permission.SAMSUNG_THEME_ENGINE_PERMISSION" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:description="@string/app_description"
+        android:hasCode="false">
+
+        <!--
+            Samsung's font service discovers packages by scanning installed APKs
+            for this meta-data key. Both keys must be present.
+        -->
+        <meta-data
+            android:name="com.samsung.android.intent.key.START_FONT_TYPE"
+            android:value="FONT" />
+
+        <meta-data
+            android:name="com.samsung.android.intent.key.START_FONT_LIST"
+            android:resource="@xml/font_list" />
+
+    </application>
+
+</manifest>
